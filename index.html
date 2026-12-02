@@ -577,10 +577,9 @@ function renderTable(){
     }
     rows.push('<tr class="'+(isH?"hi":isL?"lo":isT?"tdy":"")+'"><td class="c-d">'+lbl+(isH?'<span class="badge">Highest</span>':"")+(isL?'<span class="badge">Lowest</span>':"")+(isT?'<span class="badge t">'+(d===today()?"Today":"Latest")+'</span>':"")+revBadge+'</td><td class="c-r'+(revSub?' hasrev':'')+'">'+(revSub?revSub:'<b>'+inr(v)+'</b>')+'</td><td class="c-c '+cc+'">'+ct+'</td><td class="c-p" data-l="'+(silver?"Per kg":"Per pavan")+'">'+inr(silver?v*1000:v*8)+'</td></tr>');
   });
-  rows.reverse();
   var predRow="";
   if(FC&&!silver&&curMon){var kk=sel==="g24"?24/22:1,pa=Math.round(FC.lo*kk),pb=Math.round(FC.hi*kk);predRow='<tr class="pred"><td class="c-d">'+dObj(FC.for_date).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Kolkata"})+'<span class="badge p">Predicted</span></td><td class="c-r"><b>'+inr(pa)+' – '+inr(pb)+'</b></td><td class="c-c fl">'+FC.level+'% range</td><td class="c-p" data-l="Per pavan">'+inr(pa*8)+' – '+inr(pb*8)+'</td></tr>'}
-  var h='<table><thead><tr><th>Date</th><th>Rate per gram</th><th>Change</th><th>'+(silver?"Per kilogram":"Per pavan (8 g)")+'</th></tr></thead><tbody>'+predRow+rows.join("")+'</tbody></table>';
+  var h='<table><thead><tr><th>Date</th><th>Rate per gram</th><th>Change</th><th>'+(silver?"Per kilogram":"Per pavan (8 g)")+'</th></tr></thead><tbody>'+rows.join("")+predRow+'</tbody></table>';
   $("tableView").innerHTML=h;
 }
 var monSel = null, userPickedMonth = false;
@@ -602,7 +601,7 @@ function render(){
   $("viewTabs").style.display=has?"":"none";
   $("chartView").hidden=!has||view!=="chart";$("tableView").hidden=!has||view!=="table";$("sumView").hidden=has;
   if(has){var st=stats(sel);
-    $("monthLead").textContent=ASSET[sel]+" per gram · "+s.length+" of "+dayList(mk).length+" days have a verified rate. "+(view==="table"?"Newest date first.":"Earliest date first.");
+    $("monthLead").textContent=ASSET[sel]+" per gram · "+s.length+" of "+dayList(mk).length+" days have a verified rate. Earliest date first.";
     $("stats").innerHTML=card("Lowest",inr(st.lo.v),dFmt(st.lo.d),"#34C759")+card("Highest",inr(st.hi.v),dFmt(st.hi.d),"#FF3B30")+rangeCard(st,s);
     if(view==="chart")renderChart();else renderTable();
   } else {
