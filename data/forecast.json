@@ -2,21 +2,21 @@
 "for_date": "2026-12-04",
 "weekday": "Friday",
 "last_date": "2026-12-03",
-"last_rate": 11755,
-"lo": 11535,
-"mid": 11830,
-"hi": 12130,
+"last_rate": 11910,
+"lo": 11910,
+"mid": 12235,
+"hi": 12565,
 "level": 80,
 "tag": "Leaning up",
-"sigma_pct": 1.69,
-"z": 1.49,
+"sigma_pct": 1.79,
+"z": 1.5,
 "unchanged_share": {
 "n": 26,
 "share": 0.0
 },
 "signal": {
 "used": true,
-"move_pct": 0.7,
+"move_pct": 3.0,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
@@ -30,10 +30,10 @@
 },
 "backtest": {
 "days": 90,
-"coverage": 0.811,
+"coverage": 0.8,
 "avg_width": 390,
-"flat_width": 448,
-"typical_move": 102
+"flat_width": 451,
+"typical_move": 104
 },
-"generated": "2026-12-03T15:23:08+05:30"
+"generated": "2026-12-03T21:43:48+05:30"
 }
