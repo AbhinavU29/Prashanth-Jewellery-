@@ -1,25 +1,33 @@
 name: Update Kerala rates
 on:
+  repository_dispatch:
+    types: [update-rates]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Trigger reason or session (e.g. 9:30, 14:30, 16:30, 17:30 IST)"
+        required: false
+        default: "manual"
   schedule:
-    # 09:00 - 11:30 AM IST = 03:30 - 06:00 UTC (morning release, every 15 min)
-    - cron: "*/15 3-5 * * *"
-    # 01:30 - 03:15 PM IST = 08:00 - 09:45 UTC (afternoon revisions window: 1:30 PM to 3:00 PM IST, every 10 min)
-    - cron: "*/10 8-9 * * *"
-    # Rest of active market hours (11:30 AM - 01:30 PM & 03:15 PM - 06:30 PM IST)
-    - cron: "10,35 6,7,10,11,12 * * *"
-    # Off-market hours (every 2-3 hours)
-    - cron: "0 0,2,14,16,18,21 * * *"
+    # Backup crons aligned with IST market windows (UTC = IST - 5:30):
+    # 09:30 - 11:15 AM IST = 04:00 - 05:45 UTC
+    - cron: "*/15 4-5 * * *"
+    # 01:30 - 03:15 PM IST = 08:00 - 09:45 UTC (covers 2:30 PM IST)
+    - cron: "*/15 8-9 * * *"
+    # 04:30 PM & 05:30 PM IST = 11:00 UTC & 12:00 UTC
+    - cron: "0,15,30 11-12 * * *"
+    # Off-market fallback checks
+    - cron: "0 0,2,14,18,21 * * *"
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/**"]
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
   group: update-rates
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:

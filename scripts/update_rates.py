@@ -42,18 +42,24 @@ def attempt(name, url, fn, *a):
     REPORT.append((name, "ok" if rows else "no rows found (layout changed?)", len(rows))); return rows
 
 def parse_kgr_revisions(raw_html):
-    matches = re.findall(r'data-22k="?(\d+)"?\s+data-24k="?(\d+)"?\s+data-date="?([\d-]+)"?\s+data-datetime="?([\d\-T:+]+)"?', raw_html)
+    matches = re.findall(r'data-22k="?(\d+)"?\s+data-24k="?(\d+)"?\s+data-date="?([\d-]+)"?\s+data-datetime="?([\d\-T:+Z]+)"?', raw_html)
     by_date = {}
     for g22, g24, d, dt in matches:
         v22, v24 = int(g22), int(g24)
         if not (GOLD_OK[0] <= v22 <= GOLD_OK[1]): continue
-        tm = dt.split("T")[1][:5] if "T" in dt else "09:30"
-        hr, mn = [int(x) for x in tm.split(":")[:2]]
+        try:
+            dt_obj = datetime.fromisoformat(dt.replace("Z", "+00:00"))
+            dt_ist = dt_obj.replace(tzinfo=IST) if dt_obj.tzinfo is None else dt_obj.astimezone(IST)
+        except Exception:
+            dt_ist = datetime.fromisoformat(f"{d}T09:30:00").replace(tzinfo=IST)
+        d_ist = dt_ist.strftime("%Y-%m-%d")
+        hr, mn = dt_ist.hour, dt_ist.minute
         period = "AM" if hr < 12 else "PM"
         hr12 = hr % 12 or 12
         time_str = f"{hr12}:{mn:02d} {period}"
-        by_date.setdefault(d, []).append({
-            "dt": dt, "time": time_str, "session": "Morning", "g22": v22, "g24": v24
+        session = "Morning" if hr < 12 else ("Afternoon" if hr < 16 else "Evening")
+        by_date.setdefault(d_ist, []).append({
+            "dt": dt_ist.isoformat(), "time": time_str, "session": session, "g22": v22, "g24": v24
         })
     revs = {}
     for d, items in by_date.items():
@@ -61,12 +67,7 @@ def parse_kgr_revisions(raw_html):
         clean = []
         for it in items:
             if not clean or clean[-1]["g22"] != it["g22"]: clean.append(it)
-        for idx, it in enumerate(clean):
-            if idx == 0: it["session"] = "Morning"
-            elif idx == 1:
-                tm = int(it["dt"].split("T")[1][:2]) if "T" in it["dt"] else 13
-                it["session"] = "Afternoon" if tm < 16 else "Evening"
-            else: it["session"] = "Evening"
+        for it in clean:
             it.pop("dt", None)
         revs[d] = clean
     return revs

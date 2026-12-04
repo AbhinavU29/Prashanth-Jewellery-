@@ -49,10 +49,21 @@ def has_today_rate():
     except Exception:
         return False
 
+def rates_sig():
+    try:
+        with open(os.path.join(ROOT, "data", "rates.json"), "r", encoding="utf-8") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+def is_release_window(t):
+    mins = t.hour * 60 + t.minute
+    # Exact IST market update windows: 9:25-9:45, 14:25-14:40, 16:25-16:40, 17:25-17:40
+    return any(lo <= mins <= hi for lo, hi in ((565, 585), (865, 880), (985, 1000), (1045, 1060)))
+
 def main():
     t = datetime.now(IST)
-    # If during morning market release (9:00 - 11:00 AM IST) and today's rate isn't in yet,
-    # try up to 3 times with a short 2-minute delay between attempts.
+    # During morning release (9:00 - 11:00 AM IST) without today's rate, or exact IST revision windows when unchanged yet:
     if 9 <= t.hour < 11 and not has_today_rate():
         rc = 1
         for i in range(3):
@@ -63,8 +74,14 @@ def main():
             if i < 2:
                 time.sleep(120)
         return 1 if rc != 0 else 0
+    elif is_release_window(t):
+        before = rates_sig()
+        rc = step()
+        if rates_sig() == before:
+            time.sleep(60)
+            rc = step()
+        return 1 if rc != 0 else 0
     else:
-        # Standard fast single run (takes < 15 seconds)
         rc = step()
         return 1 if rc != 0 else 0
 
