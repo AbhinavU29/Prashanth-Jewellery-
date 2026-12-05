@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(top!==self&&/(^|\.)github\.io$/.test(location.hostname)){try{top.location.replace(location.href)}catch(e){document.documentElement.hidden=true}}</script>
@@ -866,8 +869,9 @@ function dataSig(){
   return [PUBLISHED,G22.length,lg[0],lg[1],SIL.length,ls[0],ls[1],rv.length,rv.length?rv[rv.length-1].g22:"",FC&&FC.generated].join("|");
 }
 function fetchJson(url,opts){return fetch(url,opts).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function bust(){return Date.now()+"_"+Math.random().toString(36).slice(2,6)}
 function loadForecast(){
-  var t=Date.now(),ps=[fetchJson("data/forecast.json?t="+t,NO_CACHE)];
+  var t=bust(),ps=[fetchJson("data/forecast.json?t="+t,NO_CACHE)];
   if(/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname))ps.push(fetchJson(RAW_BASE+"forecast.json?t="+t,{cache:"no-store"}));
   return Promise.all(ps).then(function(res){
     var best=null;
@@ -878,7 +882,7 @@ function loadForecast(){
 function applyRates(j){
   if(!(j&&okRows(j.g22,1000,100000)&&(!j.silver||okRows(j.silver,10,5000))))return false;
   var cur={updated:PUBLISHED,g22:G22,revisions:REVS};
-  if(pickNewerRate(cur,j)!==j&&Date.parse(j.updated)<Date.parse(PUBLISHED))return false;
+  if(pickNewerRate(cur,j)===cur&&pickNewerRate(j,cur)===cur)return false;
   G22=j.g22;if(j.silver)SIL=j.silver;if(j.revisions&&typeof j.revisions==="object")REVS=j.revisions;
   if(typeof j.updated==="string"&&!isNaN(Date.parse(j.updated)))PUBLISHED=j.updated;
   SOURCE=String(j.source||SOURCE).slice(0,120);if(!userPickedMonth)monSel=null;
@@ -886,7 +890,7 @@ function applyRates(j){
 }
 function rateRank(j){
   var lg=(j&&j.g22&&j.g22[j.g22.length-1])||["",0],rv=(j&&j.revisions&&j.revisions[lg[0]])||[];
-  return [Date.parse(j.updated)||0,lg[0],rv.length];
+  return [lg[0],Date.parse(j.updated)||0,rv.length,lg[1]];
 }
 function pickNewerRate(a,b){
   if(!a)return b;if(!b)return a;
@@ -895,7 +899,7 @@ function pickNewerRate(a,b){
   return a;
 }
 function loadRates(manual){
-  lastLoad=Date.now();var t=Date.now(),fp=loadForecast();
+  lastLoad=Date.now();var t=bust(),fp=loadForecast();
   var ps=[fetchJson("data/rates.json?t="+t,NO_CACHE)];
   if(/^https?:$/.test(location.protocol)){
     if(!/(^|\.)github\.io$/.test(location.hostname)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname))ps.push(fetchJson("/api/rates?t="+t,NO_CACHE));
@@ -922,9 +926,9 @@ function fillIntro(){var pp=$("ipill");if(!pp)return;
 function redraw(){fillIntro();renderHero();renderStatus();renderForecast();render();calc()}
 $("refresh").onclick=function(){var b=this;b.disabled=true;if(document.body)document.body.classList.add("ref");b.textContent="Checking…";userPickedMonth=false;monSel=null;loadRates(true).then(function(m){checkedAt=new Date();lastDataSig=dataSig();$("msg").textContent=m;b.disabled=false;if(document.body)document.body.classList.remove("ref");b.textContent="Refresh rate";redraw()})};
 var cuV={};
-function cuEl(el){var t=el.textContent,n=parseFloat(t.replace(/[^0-9.]/g,""));if(!n||typeof requestAnimationFrame!=="function")return;var pre=(t.match(/^[^0-9]*/)||[""])[0],t0=null;
-  (function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(n*e).toLocaleString("en-IN");if(p<1)requestAnimationFrame(f);else el.textContent=t})(0)}
-function cu(id){var el=$(id),t=el.textContent;if(cuV[id]===t)return;cuV[id]=t;cuEl(el)}
+function cuEl(el,from){var t=el.textContent,n=parseFloat(t.replace(/[^0-9.]/g,""));if(!n||document.hidden||typeof requestAnimationFrame!=="function")return;var pre=(t.match(/^[^0-9]*/)||[""])[0],s=from||0,t0=null;
+  (function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(s+(n-s)*e).toLocaleString("en-IN");if(p<1)requestAnimationFrame(f);else el.textContent=t})(0)}
+function cu(id){var el=$(id),t=el.textContent;if(cuV[id]===t)return;var prevN=cuV[id]?parseFloat(cuV[id].replace(/[^0-9.]/g,"")):0;cuV[id]=t;cuEl(el,prevN)}
 var _rh=renderHero;renderHero=function(){_rh();["phRate","c24","cpav","cs","ckg"].forEach(cu)};
 var _rn=render;render=function(){_rn();if(document.querySelectorAll)[].forEach.call(document.querySelectorAll("#stats b"),cuEl)};
 function swap(){var pn=$("chartView").parentNode;if(document.startViewTransition){document.startViewTransition(render)}else{pn.classList.add("ld");setTimeout(function(){render();pn.classList.remove("ld")},200)}}
@@ -947,20 +951,31 @@ function restoreState(){var o=null;try{var r=sessionStorage.getItem(SS_KEY);if(r
   var c=o.c||{};if(UNITS[c.m]){$("cm").value=c.m;fillUnits();var us=$("cu").options||[];if([].some.call(us,function(x){return x.value===c.u}))$("cu").value=c.u}
   [["w","cw"],["k","cmk"],["g","cg"]].forEach(function(p){var v=parseFloat(c[p[0]]);if(isFinite(v)&&v>=0&&v<=1e6)$(p[1]).value=String(v)});
   if(!$("cu").options||!$("cu").options.length)fillUnits();return o}
-var _st=restoreState();if(!_st)fillUnits();monSel=null;userPickedMonth=false;redraw();var lastDataSig=dataSig();
-function pollLatest(){
+var _st=restoreState();if(!_st)fillUnits();monSel=null;userPickedMonth=false;redraw();var lastDataSig=dataSig(),pollInFlight=null;
+function pollLatest(force){
+  if(pollInFlight)return pollInFlight;
+  if(!force&&Date.now()-lastLoad<2000)return Promise.resolve();
   var prevSig=lastDataSig;
-  return loadRates(false).then(function(){
+  pollInFlight=loadRates(false).then(function(){
     checkedAt=new Date();
     var nextSig=dataSig();
-    if(nextSig!==prevSig){lastDataSig=nextSig;redraw()}
+    if(nextSig!==prevSig){lastDataSig=nextSig;if(!userPickedMonth)monSel=null;redraw()}
     else renderStatus();
-  });
+  }).catch(function(){}).then(function(){pollInFlight=null});
+  return pollInFlight;
 }
-pollLatest();
-["input","change","click"].forEach(function(e){document.addEventListener(e,qs)});if(window.addEventListener){window.addEventListener("pagehide",saveState)}
-setInterval(function(){if(!document.hidden)pollLatest()},60000);
-document.addEventListener("visibilitychange",function(){if(document.hidden)saveState();else if(Date.now()-lastLoad>=60000)pollLatest()});
+function wakeRefresh(){if(document.hidden)return;if(Date.now()-lastLoad>=2000)pollLatest(true)}
+pollLatest(true);
+["input","change","click"].forEach(function(e){document.addEventListener(e,qs)});
+setInterval(function(){if(!document.hidden)pollLatest(false)},30000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)saveState();else wakeRefresh()});
+document.addEventListener("resume",wakeRefresh);
+if(window.addEventListener){
+  window.addEventListener("pagehide",saveState);
+  window.addEventListener("pageshow",wakeRefresh);
+  window.addEventListener("focus",wakeRefresh);
+  window.addEventListener("online",wakeRefresh);
+}
 </script>
 </body>
 </html>
