@@ -9,9 +9,10 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-ALLOWED = {"www.livegoldkerala.com", "livegoldkerala.com", "keralagoldrates.com", "www.goodreturns.in", "goodreturns.in", "groww.in", "bullionworld.in"}
+ALLOWED = {"www.livegoldkerala.com", "livegoldkerala.com", "keralagoldrates.com", "www.goodreturns.in", "goodreturns.in", "www.bankbazaar.com", "bankbazaar.com", "groww.in", "bullionworld.in"}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-      "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-IN,en;q=0.9"}
+      "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-IN,en;q=0.9",
+      "Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache"}
 MAX_BYTES = 4_000_000
 GOLD_OK, SILVER_OK = (3000, 60000), (30, 1500)
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
@@ -76,6 +77,11 @@ def parse_kgr_revisions(raw_html):
 def g_livegold(b, y):  return {ymd(y, mnum(m), d): num(g) for _, d, m, g in re.findall(r"(\w{3}),\s*(\d{1,2})\s+([A-Za-z]{3,9})\s+₹\s*([\d,]+)\s+₹\s*[\d,]+\s+₹\s*[\d,]+", b)}
 def g_kgr(b, y):       return {ymd(y, mnum(m), d): num(g) for m, d, g in re.findall(r"\b" + MON + r"\s+(\d{1,2})\s+₹\s*([\d,]+)\s+₹", b)}
 def g_goodreturns(b, _): return {ymd(y, mnum(m), d): num(g) for m, d, y, g in re.findall(r"\b" + MON + r"\s+(\d{1,2}),\s*(\d{4})\s*(?:₹|&#x20b9;)?\s*[\d,]+\s*\([^)]*\)\s*(?:₹|&#x20b9;)?\s*([\d,]+)", b)}
+def g_bankbazaar(b, _):
+    out = {ymd(y, mnum(m), d): round(num(g) / 8) for d, m, y, g in re.findall(r"\b(\d{1,2})\s+" + MON + r"\s+(\d{4})\s*(?:₹|&#x20b9;)?\s*([\d,]+)\s*\([^)]*\)\s*(?:₹|&#x20b9;)?\s*[\d,]+", b)}
+    for d, m, y, g in re.findall(r"\b(\d{1,2})\s+" + MON + r"\s+(\d{4})\s+UPDATED DAILY\s+Gold Rate,\s*Kerala\s*(?:₹|&#x20b9;)?\s*([\d,]+)\s*/\s*1\s*gram\s*\(22K\)", b):
+        out[ymd(y, mnum(m), d)] = num(g)
+    return out
 def s_goodreturns(b, _): return {ymd(y, mnum(m), d): num(g) / 10 for m, d, y, g in re.findall(r"\b" + MON + r"\s+(\d{1,2}),\s*(\d{4})\s*(?:₹|&#x20b9;)?\s*([\d,]+)\s*(?:₹|&#x20b9;)?\s*[\d,]+\s*(?:₹|&#x20b9;)?\s*[\d,]+", b)}
 def s_groww(b, _):     return {ymd(2000 + int(y), mnum(m), d): num(g) for d, m, y, g in re.findall(r"\b(\d{1,2})\s+" + MON + r"\s+'(\d{2})\s*(?:₹|&#x20b9;)?\s*([\d,.]+)", b)}
 def ibja(b, _):        return {f"{y}-{m}-{d}": [int(a), int(p)] for d, m, y, a, p in re.findall(r"(\d{2})/(\d{2})/(\d{4})\s+Gold\s+999\s+(\d{5,6})\s+(\d{5,6})\s+10 Gms", b)}
@@ -123,10 +129,22 @@ def main():
             REPORT.append((f"keralagoldrates {n}", f"failed: {str(e)[:70]}", 0))
         lg.update(attempt(f"livegoldkerala {n}", f"https://www.livegoldkerala.com/gold-rate-history/{y}/{n}", g_livegold, y))
     gr = attempt("goodreturns gold", "https://www.goodreturns.in/gold-rates/kerala.html", g_goodreturns, now.year)
-    gold = consensus([lg, kg, gr], GOLD_OK, yday)
+    bb = attempt("bankbazaar gold", "https://www.bankbazaar.com/gold-rate-kerala.html", g_bankbazaar, now.year)
+    gold = consensus([kg, gr, bb, lg], GOLD_OK, yday)
+    # Prefer timestamped live intraday revisions from keralagoldrates for newest 2 days
+    for rd in sorted(revisions):
+        if rd >= yday and revisions[rd]:
+            rv = revisions[rd][-1]["g22"]
+            if GOLD_OK[0] <= rv <= GOLD_OK[1]:
+                gold[rd] = rv
     sg = attempt("goodreturns silver", "https://www.goodreturns.in/silver-rates/kerala.html", s_goodreturns, now.year)
     sw = attempt("groww silver", "https://groww.in/silver-rates", s_groww, now.year)
     silver = consensus([sg, sw], SILVER_OK, yday)
+    # Guard against midnight rollover carry-over rates before Kerala market opens (9:15 AM IST)
+    before_open = (now.hour, now.minute) < (9, 15)
+    if before_open and not revisions.get(today):
+        gold.pop(today, None)
+        silver.pop(today, None)
     ib = attempt("IBJA benchmark", "https://bullionworld.in/ibja-gold-price.php", ibja, now.year)
     lines = ["### Kerala rate update " + now.strftime("%d %b %Y %H:%M IST"), "| Source | Result | Rows |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in REPORT]
     if not gold:

@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/data/(.*)",
+      "source": "/(data|api)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

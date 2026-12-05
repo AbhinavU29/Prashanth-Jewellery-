@@ -9,15 +9,15 @@ on:
         required: false
         default: "manual"
   schedule:
-    # Backup crons aligned with IST market windows (UTC = IST - 5:30):
-    # 09:30 - 11:15 AM IST = 04:00 - 05:45 UTC
-    - cron: "*/15 4-5 * * *"
-    # 01:30 - 03:15 PM IST = 08:00 - 09:45 UTC (covers 2:30 PM IST)
-    - cron: "*/15 8-9 * * *"
-    # 04:30 PM & 05:30 PM IST = 11:00 UTC & 12:00 UTC
-    - cron: "0,15,30 11-12 * * *"
-    # Off-market fallback checks
-    - cron: "0 0,2,14,18,21 * * *"
+    # Off-peak single crons (GitHub drops frequent */15 crons) that run live watchdogs:
+    # 08:50 AM IST (03:20 UTC) -> Morning watchdog polls every 45s until 9:30 AM rate is pushed
+    - cron: "20 3 * * *"
+    # 02:05 PM IST (08:35 UTC) -> Afternoon & Evening watchdog polls across 2:30 PM, 4:30 PM, 5:30 PM IST
+    - cron: "35 8 * * *"
+    # Evening & late-night backup checks (06:12 PM, 08:37 PM, 05:47 AM IST)
+    - cron: "42 12 * * *"
+    - cron: "7 15 * * *"
+    - cron: "17 0 * * *"
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/**"]
@@ -27,12 +27,12 @@ permissions:
 
 concurrency:
   group: update-rates
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 255
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
