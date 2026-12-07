@@ -4,8 +4,8 @@
 "last_date": "2026-12-07",
 "last_rate": 11995,
 "lo": 11780,
-"mid": 12000,
-"hi": 12230,
+"mid": 12005,
+"hi": 12235,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.24,
@@ -35,5 +35,5 @@
 "flat_width": 455,
 "typical_move": 109
 },
-"generated": "2026-12-07T17:11:31+05:30"
+"generated": "2026-12-07T17:15:49+05:30"
 }
