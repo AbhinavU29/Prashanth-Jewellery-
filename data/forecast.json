@@ -16,7 +16,7 @@
 },
 "signal": {
 "used": true,
-"move_pct": -0.0,
+"move_pct": -0.1,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
@@ -35,5 +35,5 @@
 "flat_width": 455,
 "typical_move": 109
 },
-"generated": "2026-12-07T17:27:50+05:30"
+"generated": "2026-12-07T17:28:57+05:30"
 }
