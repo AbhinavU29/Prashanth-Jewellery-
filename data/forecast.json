@@ -4,8 +4,8 @@
 "last_date": "2026-12-07",
 "last_rate": 11995,
 "lo": 11850,
-"mid": 12070,
-"hi": 12300,
+"mid": 12075,
+"hi": 12305,
 "level": 80,
 "tag": "Leaning up",
 "sigma_pct": 1.24,
@@ -35,5 +35,5 @@
 "flat_width": 455,
 "typical_move": 109
 },
-"generated": "2026-12-07T14:37:12+05:30"
+"generated": "2026-12-07T14:38:19+05:30"
 }
