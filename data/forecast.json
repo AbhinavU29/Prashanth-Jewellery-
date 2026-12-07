@@ -1,39 +1,39 @@
 {
-"for_date": "2026-12-07",
-"weekday": "Monday",
-"last_date": "2026-12-06",
-"last_rate": 12100,
-"lo": 11780,
-"mid": 12100,
-"hi": 12430,
+"for_date": "2026-12-08",
+"weekday": "Tuesday",
+"last_date": "2026-12-07",
+"last_rate": 11995,
+"lo": 11860,
+"mid": 12085,
+"hi": 12310,
 "level": 80,
-"tag": "Neutral",
-"sigma_pct": 1.77,
+"tag": "Leaning up",
+"sigma_pct": 1.24,
 "z": 1.51,
 "unchanged_share": {
 "n": 26,
-"share": 0.04
+"share": 0.0
 },
 "signal": {
 "used": true,
-"move_pct": 0.0,
+"move_pct": 0.8,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
 "model": {
 "name": "Ridge regression on market factors",
 "status": "inactive",
-"oos_days": 154,
-"n_samples": 214,
+"oos_days": 155,
+"n_samples": 215,
 "gain_pct": 0.1,
 "dir_acc": 0.65
 },
 "backtest": {
 "days": 90,
 "coverage": 0.789,
-"avg_width": 391,
-"flat_width": 456,
+"avg_width": 394,
+"flat_width": 455,
 "typical_move": 109
 },
-"generated": "2026-12-06T13:15:02+05:30"
+"generated": "2026-12-07T13:59:23+05:30"
 }
