@@ -5,7 +5,7 @@
 "last_rate": 11995,
 "lo": 11805,
 "mid": 12030,
-"hi": 12255,
+"hi": 12260,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.24,
@@ -35,5 +35,5 @@
 "flat_width": 455,
 "typical_move": 109
 },
-"generated": "2026-12-07T15:51:55+05:30"
+"generated": "2026-12-07T15:54:02+05:30"
 }
