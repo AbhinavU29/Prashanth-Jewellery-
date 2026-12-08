@@ -2,10 +2,10 @@
 "for_date": "2026-12-09",
 "weekday": "Wednesday",
 "last_date": "2026-12-08",
-"last_rate": 11995,
-"lo": 11685,
-"mid": 11995,
-"hi": 12315,
+"last_rate": 12010,
+"lo": 11700,
+"mid": 12010,
+"hi": 12330,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.73,
@@ -25,7 +25,7 @@
 "status": "inactive",
 "oos_days": 156,
 "n_samples": 216,
-"gain_pct": -0.1,
+"gain_pct": 0.1,
 "dir_acc": 0.65
 },
 "backtest": {
@@ -35,5 +35,5 @@
 "flat_width": 453,
 "typical_move": 108
 },
-"generated": "2026-12-08T09:15:05+05:30"
+"generated": "2026-12-08T09:47:13+05:30"
 }
