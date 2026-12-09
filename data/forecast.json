@@ -5,7 +5,7 @@
 "last_rate": 12010,
 "lo": 11700,
 "mid": 12025,
-"hi": 12360,
+"hi": 12355,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.8,
@@ -16,7 +16,7 @@
 },
 "signal": {
 "used": true,
-"move_pct": 0.2,
+"move_pct": 0.1,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
@@ -35,5 +35,5 @@
 "flat_width": 451,
 "typical_move": 107
 },
-"generated": "2026-12-09T17:53:15+05:30"
+"generated": "2026-12-09T17:55:21+05:30"
 }
