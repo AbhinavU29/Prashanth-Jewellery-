@@ -4,7 +4,7 @@
 "last_date": "2026-12-09",
 "last_rate": 12010,
 "lo": 11710,
-"mid": 12030,
+"mid": 12035,
 "hi": 12365,
 "level": 80,
 "tag": "Neutral",
@@ -35,5 +35,5 @@
 "flat_width": 451,
 "typical_move": 107
 },
-"generated": "2026-12-09T17:27:52+05:30"
+"generated": "2026-12-09T17:28:58+05:30"
 }
