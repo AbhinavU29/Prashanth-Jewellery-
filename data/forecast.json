@@ -3,9 +3,9 @@
 "weekday": "Thursday",
 "last_date": "2026-12-09",
 "last_rate": 12010,
-"lo": 11700,
-"mid": 12025,
-"hi": 12355,
+"lo": 11695,
+"mid": 12015,
+"hi": 12350,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.8,
@@ -35,5 +35,5 @@
 "flat_width": 451,
 "typical_move": 107
 },
-"generated": "2026-12-09T17:55:21+05:30"
+"generated": "2026-12-09T17:57:28+05:30"
 }
