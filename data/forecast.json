@@ -5,7 +5,7 @@
 "last_rate": 11780,
 "lo": 11700,
 "mid": 11980,
-"hi": 12270,
+"hi": 12265,
 "level": 80,
 "tag": "Leaning up",
 "sigma_pct": 1.57,
@@ -35,5 +35,5 @@
 "flat_width": 449,
 "typical_move": 105
 },
-"generated": "2026-12-11T16:37:32+05:30"
+"generated": "2026-12-11T16:38:38+05:30"
 }
