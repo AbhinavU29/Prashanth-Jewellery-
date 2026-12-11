@@ -3,8 +3,8 @@
 "weekday": "Saturday",
 "last_date": "2026-12-11",
 "last_rate": 11780,
-"lo": 11635,
-"mid": 11915,
+"lo": 11630,
+"mid": 11910,
 "hi": 12200,
 "level": 80,
 "tag": "Leaning up",
@@ -35,5 +35,5 @@
 "flat_width": 449,
 "typical_move": 105
 },
-"generated": "2026-12-11T14:19:07+05:30"
+"generated": "2026-12-11T14:21:13+05:30"
 }
