@@ -5,7 +5,7 @@
 "last_rate": 11675,
 "lo": 11370,
 "mid": 11595,
-"hi": 11820,
+"hi": 11825,
 "level": 80,
 "tag": "Leaning down",
 "sigma_pct": 1.32,
@@ -16,7 +16,7 @@
 },
 "signal": {
 "used": true,
-"move_pct": -0.8,
+"move_pct": -0.7,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
@@ -35,5 +35,5 @@
 "flat_width": 437,
 "typical_move": 101
 },
-"generated": "2026-12-18T16:18:05+05:30"
+"generated": "2026-12-18T16:20:12+05:30"
 }
