@@ -3,9 +3,9 @@
 "weekday": "Thursday",
 "last_date": "2026-12-23",
 "last_rate": 11560,
-"lo": 11315,
-"mid": 11530,
-"hi": 11750,
+"lo": 11395,
+"mid": 11610,
+"hi": 11830,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.27,
@@ -16,7 +16,7 @@
 },
 "signal": {
 "used": true,
-"move_pct": -0.3,
+"move_pct": 0.5,
 "source": "COMEX gold x USD/INR"
 },
 "basis": "live market signal",
@@ -35,5 +35,5 @@
 "flat_width": 428,
 "typical_move": 95
 },
-"generated": "2026-12-23T21:28:32+05:30"
+"generated": "2026-12-24T00:46:47+05:30"
 }
