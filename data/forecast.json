@@ -1,14 +1,14 @@
 {
-"for_date": "2026-12-23",
-"weekday": "Wednesday",
-"last_date": "2026-12-22",
-"last_rate": 11540,
-"lo": 11350,
-"mid": 11555,
-"hi": 11760,
+"for_date": "2026-12-24",
+"weekday": "Thursday",
+"last_date": "2026-12-23",
+"last_rate": 11560,
+"lo": 11355,
+"mid": 11570,
+"hi": 11790,
 "level": 80,
 "tag": "Neutral",
-"sigma_pct": 1.19,
+"sigma_pct": 1.27,
 "z": 1.49,
 "unchanged_share": {
 "n": 26,
@@ -23,17 +23,17 @@
 "model": {
 "name": "Ridge regression on market factors",
 "status": "inactive",
-"oos_days": 170,
-"n_samples": 230,
+"oos_days": 171,
+"n_samples": 231,
 "gain_pct": -0.8,
 "dir_acc": 0.64
 },
 "backtest": {
 "days": 90,
 "coverage": 0.811,
-"avg_width": 399,
-"flat_width": 430,
-"typical_move": 96
+"avg_width": 398,
+"flat_width": 428,
+"typical_move": 95
 },
-"generated": "2026-12-23T02:19:10+05:30"
+"generated": "2026-12-23T11:42:03+05:30"
 }
