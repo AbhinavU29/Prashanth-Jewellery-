@@ -3,7 +3,7 @@
 "weekday": "Thursday",
 "last_date": "2026-12-23",
 "last_rate": 11560,
-"lo": 11395,
+"lo": 11390,
 "mid": 11610,
 "hi": 11830,
 "level": 80,
@@ -35,5 +35,5 @@
 "flat_width": 428,
 "typical_move": 95
 },
-"generated": "2026-12-23T16:48:25+05:30"
+"generated": "2026-12-23T16:50:32+05:30"
 }
