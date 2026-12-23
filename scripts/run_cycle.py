@@ -74,7 +74,7 @@ def run_morning_watchdog():
     rc = 1
     while True:
         t = datetime.now(IST)
-        if t.hour > 10 or (t.hour == 10 and t.minute >= 35):
+        if t.hour > 11 or (t.hour == 11 and t.minute >= 35):
             return 0 if rc == 0 else 1
         # Wait until 9:15 AM IST before polling aggressively for morning release
         if t.hour < 9 or (t.hour == 9 and t.minute < 15):
@@ -105,7 +105,7 @@ def main():
     ev = os.environ.get("GITHUB_EVENT_NAME", "")
     # Scheduled watchdogs run continuously across the morning and afternoon/evening IST market windows
     if ev == "schedule":
-        if 8 <= t.hour < 10 or (t.hour == 10 and t.minute < 30):
+        if (8 <= t.hour < 10 or (t.hour == 10 and t.minute < 30)) or (10 <= t.hour < 12 and not has_today_rate()):
             return run_morning_watchdog()
         if 13 <= t.hour < 18:
             return run_intraday_watchdog()

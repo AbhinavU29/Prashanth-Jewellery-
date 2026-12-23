@@ -12,6 +12,8 @@ on:
     # Off-peak single crons (GitHub drops frequent */15 crons) that run live watchdogs:
     # 08:50 AM IST (03:20 UTC) -> Morning watchdog polls every 45s until 9:30 AM rate is pushed
     - cron: "20 3 * * *"
+    # 10:25 AM IST (04:55 UTC) -> Morning backup if 08:50 cron was skipped/delayed by GitHub
+    - cron: "55 4 * * *"
     # 02:05 PM IST (08:35 UTC) -> Afternoon & Evening watchdog polls across 2:30 PM, 4:30 PM, 5:30 PM IST
     - cron: "35 8 * * *"
     # Evening & late-night backup checks (06:12 PM, 08:37 PM, 05:47 AM IST)

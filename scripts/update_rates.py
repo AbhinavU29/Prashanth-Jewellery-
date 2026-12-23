@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-ALLOWED = {"www.livegoldkerala.com", "livegoldkerala.com", "keralagoldrates.com", "www.goodreturns.in", "goodreturns.in", "www.bankbazaar.com", "bankbazaar.com", "groww.in", "bullionworld.in"}
+ALLOWED = {"www.livegoldkerala.com", "livegoldkerala.com", "keralagoldrates.com", "www.goodreturns.in", "goodreturns.in", "www.bankbazaar.com", "bankbazaar.com", "groww.in", "bullionworld.in", "ibjarates.com", "www.ibjarates.com"}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-IN,en;q=0.9",
       "Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache"}
@@ -83,7 +83,19 @@ def g_bankbazaar(b, _):
         out[ymd(y, mnum(m), d)] = num(g)
     return out
 def s_goodreturns(b, _): return {ymd(y, mnum(m), d): num(g) / 10 for m, d, y, g in re.findall(r"\b" + MON + r"\s+(\d{1,2}),\s*(\d{4})\s*(?:₹|&#x20b9;)?\s*([\d,]+)\s*(?:₹|&#x20b9;)?\s*[\d,]+\s*(?:₹|&#x20b9;)?\s*[\d,]+", b)}
-def s_groww(b, _):     return {ymd(2000 + int(y), mnum(m), d): num(g) for d, m, y, g in re.findall(r"\b(\d{1,2})\s+" + MON + r"\s+'(\d{2})\s*(?:₹|&#x20b9;)?\s*([\d,.]+)", b)}
+def s_groww(b, _):
+    per_10g = bool(re.search(r"Silver\s*/\s*10\s*gm", b, re.I))
+    out = {}
+    for d, m, y, g in re.findall(r"\b(\d{1,2})\s+" + MON + r"\s+'(\d{2})\s*(?:₹|&#x20b9;)?\s*([\d,.]+)", b):
+        v = num(g)
+        if per_10g or v >= 500:
+            v = v / 10
+        out[ymd(2000 + int(y), mnum(m), d)] = v
+    m1 = re.search(r"Silver Rate Today in India\s*\((\d{1,2})\s+" + MON + r"\s+(\d{4})\).*?stands at\s*(?:₹|&#x20b9;)?\s*([\d,.]+)\s*per gram", b, re.I)
+    if m1:
+        d, mn, y, g = m1.groups()
+        out[ymd(y, mnum(mn), d)] = num(g)
+    return out
 def ibja(b, _):        return {f"{y}-{m}-{d}": [int(a), int(p)] for d, m, y, a, p in re.findall(r"(\d{2})/(\d{2})/(\d{4})\s+Gold\s+999\s+(\d{5,6})\s+(\d{5,6})\s+10 Gms", b)}
 
 def consensus(sources, lo_hi, recent_from):

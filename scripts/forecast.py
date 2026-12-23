@@ -83,7 +83,7 @@ def yahoo_daily(sym):
     return {datetime.utcfromtimestamp(t + off).date().isoformat(): c for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c}
 def update_market_history():
     h = load("market_history.json", {})
-    if datetime.now().timestamp() - h.get("_t", 0) < 6 * 3600: return h      # refresh at most every 6 hours
+    if datetime.now().timestamp() - h.get("_t", 0) < 3 * 3600: return h      # refresh at most every 3 hours
     for k, sym in SYMS.items():
         try: h.setdefault(k, {}).update(yahoo_daily(sym))
         except Exception as e: print("market history failed:", k, e, file=sys.stderr); return h   # stop at the first failure
