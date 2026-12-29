@@ -3,9 +3,9 @@
 "weekday": "Wednesday",
 "last_date": "2026-12-29",
 "last_rate": 11655,
-"lo": 11410,
-"mid": 11590,
-"hi": 11775,
+"lo": 11415,
+"mid": 11595,
+"hi": 11780,
 "level": 80,
 "tag": "Leaning down",
 "sigma_pct": 1.06,
@@ -35,5 +35,5 @@
 "flat_width": 419,
 "typical_move": 94
 },
-"generated": "2026-12-29T17:12:20+05:30"
+"generated": "2026-12-29T17:14:26+05:30"
 }
