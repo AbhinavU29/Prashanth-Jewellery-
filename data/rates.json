@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29T12:50:07+05:30",
+"updated": "2026-12-30T12:14:41+05:30",
 "source": "Kerala board rate (AKGSMA) via livegoldkerala.com, keralagoldrates.com and Goodreturns",
 "g22": [
 [
@@ -973,6 +973,10 @@
 [
 "2026-12-29",
 11655
+],
+[
+"2026-12-30",
+11485
 ]
 ],
 "silver": [
@@ -1283,6 +1287,10 @@
 [
 "2026-12-29",
 165
+],
+[
+"2026-12-30",
+160
 ]
 ],
 "revisions": {
@@ -1834,6 +1842,14 @@
 "session": "Morning",
 "g22": 11655,
 "g24": 12715
+}
+],
+"2026-12-30": [
+{
+"time": "9:30 AM",
+"session": "Morning",
+"g22": 11485,
+"g24": 12529
 }
 ]
 }
