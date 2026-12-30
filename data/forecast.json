@@ -3,9 +3,9 @@
 "weekday": "Thursday",
 "last_date": "2026-12-30",
 "last_rate": 11485,
-"lo": 11290,
-"mid": 11485,
-"hi": 11685,
+"lo": 11250,
+"mid": 11445,
+"hi": 11640,
 "level": 80,
 "tag": "Neutral",
 "sigma_pct": 1.16,
@@ -15,9 +15,11 @@
 "share": 0.04
 },
 "signal": {
-"used": false
+"used": true,
+"move_pct": -0.4,
+"source": "COMEX gold x USD/INR"
 },
-"basis": "history only",
+"basis": "live market signal",
 "model": {
 "name": "Ridge regression on market factors",
 "status": "inactive",
@@ -33,5 +35,5 @@
 "flat_width": 419,
 "typical_move": 95
 },
-"generated": "2026-12-30T16:32:10+05:30"
+"generated": "2026-12-30T16:33:19+05:30"
 }
